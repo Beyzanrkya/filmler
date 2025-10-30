@@ -1,16 +1,52 @@
-# React + Vite
+🍿 Kampüs Film Kulübü Web Uygulaması
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Bu proje, öğrencilerin ve film meraklılarının en sevdikleri filmleri ve dizileri kolayca bulmaları, detaylarını incelemeleri ve kişisel izleme listelerine (Kısa Liste) eklemeleri için tasarlanmış modern bir web uygulamasıdır.
 
-Currently, two official plugins are available:
+💖 Tema: Janjanlı Pembe ve Mor Enerjisi
+Uygulamanın arayüzü, benzersiz ve göz alıcı bir deneyim sunmak için özel olarak tasarlanmıştır.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+Renk Paleti: Koyu mor (Deep Purple) ve sıcak pembe (Hot Pink) tonlarından oluşan dinamik bir gradyan arka plan kullanılmıştır.
 
-## React Compiler
+Tasarım: Modern, yumuşak köşeli kartlar, parlak hover efektleri ve canlı vurgu renkleri ile "Pembe Janjanlı Tatlı" bir estetik hedeflenmiştir.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+✨ Özellikler
+Gelişmiş Arama ve Filtreleme: İsim, tür (Genre), dil (Language) ve minimum puan (Rating) bazında kapsamlı arama ve filtreleme yapabilme.
 
-## Expanding the ESLint configuration
+Responsive Tasarım: Mobil ve masaüstü cihazlarda sorunsuz kullanıcı deneyimi.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Film Kartları: Filmlerin afişleri, özet bilgileri ve hızlı erişim butonları (Detay, Kısa Listeye Ekle) içeren şık kart görünümü.
+
+Kısa Liste (Yan Panel): İzlemek istediklerinizi kolayca takip edebileceğiniz, sürekli görünür bir yan liste.
+
+🚀 Kurulum ve Çalıştırma
+Bu projeyi yerel makinenizde çalıştırmak için aşağıdaki adımları takip edin.
+
+1. Depoyu Klonlama
+Bash
+
+git clone https://github.com/Beyzanrkya/filmler.git
+cd filmler
+2. Bağımlılıkları Yükleme
+Projenin bir React/Vue uygulaması olduğunu varsayarak:
+
+Bash
+
+npm install 
+# veya
+yarn install
+3. Uygulamayı Başlatma
+Geliştirme sunucusunu başlatın:
+
+Bash
+
+npm start
+# veya
+yarn start
+Uygulama genellikle http://localhost:3000 adresinde çalışacaktır.
+
+🛠️ Kullanılan Teknolojiler
+Frontend: React 
+
+Styling: CSS3 (Flexbox ve Grid ile)
+
+Tema: Custom CSS ile oluşturulmuş Janjanlı Tema
