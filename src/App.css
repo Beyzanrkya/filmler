@@ -1,0 +1,225 @@
+/* src/App.css (PEMBE JANJANLI TATLI TEMA) */
+
+/* 0. Renk Paleti ve Degrade Arka Plan */
+:root {
+  /* Daha yumuşak, parlak ve tatlı pembe tonları */
+  --color-dark-berry: #7f0055; /* Yeni koyu renk */
+  --color-soft-pink: #ff85a2; /* Tatlı pembe */
+  --color-bright-pink: #ff3377; /* Parlak vurgu pembe */
+  --color-bright-pink-rgb: 255, 51, 119;
+  --color-hot-pink: #ff006e; /* Ana vurgu rengi */
+  --color-light-pink: #ffe4ec; /* Çok açık pembe (index.css'ten uyumlu) */
+
+  --color-white: #ffffff;
+  --color-text-light: #fff0f5; /* Çok açık pembe metin */
+  --color-text-dark: #f0c4d1; /* Yumuşak koyu pembe metin */
+
+  --color-error: #ff4d4d;
+  --color-success: #4CAF50;
+
+  /* Siyah yerine koyu mürdüm/kızılcık tonlarından parlak pembeye geçiş */
+  --gradient-background: linear-gradient(135deg, var(--color-dark-berry) 0%, #a3006d 40%, var(--color-hot-pink) 100%);
+}
+
+/* 1. Genel Stil */
+body, html {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: var(--gradient-background);
+  color: var(--color-text-light);
+  display: flex;
+  flex-direction: column;
+}
+
+.App {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 20px;
+  flex-grow: 1;
+}
+
+/* 2. Anasayfa Yerleşimi */
+.home-layout {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.left-panel, .right-panel {
+  /* Koyu mor yerine daha sıcak, opaklık azaltıldı */
+  background-color: rgba(127, 0, 85, 0.65); /* var(--color-dark-berry) opasitesi */
+  padding: 20px;
+  border-radius: 12px; /* Daha yuvarlak, tatlı hatlar */
+  box-shadow: 0 6px 15px rgba(0,0,0,0.4), 0 0 15px var(--color-hot-pink); /* Hafif parlama efekti */
+}
+
+.left-panel { flex: 3; min-width: 300px; }
+.right-panel { flex: 1; min-width: 250px; position: sticky; top: 20px; max-height: calc(100vh - 40px); overflow-y: auto; align-self: flex-start; }
+
+/* 3. Arama ve Filtreler */
+.search-box {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.search-box input {
+  flex: 1;
+  padding: 12px 15px;
+  font-size: 1rem;
+  border: 2px solid var(--color-soft-pink); /* Yumuşak pembe border */
+  border-radius: 8px; /* Daha yumuşak köşeler */
+  background-color: rgba(255,255,255,0.15); /* Daha parlak arka plan */
+  color: var(--color-text-light);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.search-box input::placeholder { color: var(--color-text-dark); }
+.search-box input:focus { 
+  outline: none; 
+  border-color: var(--color-bright-pink); 
+  box-shadow: 0 0 10px 3px rgba(var(--color-bright-pink-rgb),0.7); /* Parlak, tatlı focus efekti */
+}
+
+.search-box button {
+  padding: 12px 20px;
+  font-size: 1rem;
+  background-color: var(--color-hot-pink);
+  color: var(--color-white);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.2); /* Hafif gölge */
+  transition: background-color 0.3s ease, transform 0.1s ease, box-shadow 0.3s ease;
+}
+
+.search-box button:hover { 
+  background-color: var(--color-bright-pink); 
+  transform: translateY(-2px); /* Hafif kalkma efekti */
+  box-shadow: 0 6px 10px rgba(0,0,0,0.3);
+}
+.search-box button:active { transform: translateY(0); box-shadow: 0 4px 6px rgba(0,0,0,0.2); }
+
+.filters {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-bottom: 25px;
+  /* Koyu mor yerine daha tatlı bir pembe tonu */
+  background-color: rgba(255, 133, 162, 0.15); /* var(--color-soft-pink) opasitesi */
+  border: 1px solid var(--color-soft-pink); /* Yumuşak border */
+  padding: 15px;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+
+.filters select, .filters input[type="number"] {
+  padding: 10px 12px;
+  border: 1px solid var(--color-soft-pink);
+  border-radius: 6px;
+  background-color: rgba(255,255,255,0.1);
+  color: var(--color-text-light);
+  font-size: 0.95rem;
+  appearance: none;
+  /* Açılır menü ok rengini daha parlak yaptık */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23ffccdd'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  background-size: 16px;
+}
+
+.filters select:focus, .filters input[type="number"]:focus {
+  outline: none;
+  border-color: var(--color-bright-pink);
+  box-shadow: 0 0 8px 3px rgba(var(--color-bright-pink-rgb),0.6);
+}
+
+.filters label {
+  color: var(--color-text-dark);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* 4. TV Listesi ve Kartlar */
+.tv-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px,1fr));
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.tv-card {
+  display: flex;
+  overflow: hidden;
+  /* Koyu mor yerine yumuşak pembe-mor karışımı */
+  background: var(--color-dark-berry); 
+  border-radius: 15px; /* Daha yuvarlak, daha tatlı */
+  border: 3px solid var(--color-soft-pink); /* Belirgin tatlı border */
+  box-shadow: 0 8px 18px rgba(0,0,0,0.5), 0 0 10px rgba(255, 133, 162, 0.5); /* Hafif dış parlama */
+  transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.3s ease;
+}
+
+.tv-card:hover { 
+  transform: scale(1.02); /* Hafif büyüme efekti */
+  box-shadow: 0 12px 25px rgba(0,0,0,0.7), 0 0 20px var(--color-bright-pink); 
+}
+
+.tv-card img { 
+  width: 120px; 
+  height: 180px; 
+  object-fit: cover; 
+  border-radius: 12px 0 0 12px; 
+  border-right: 2px solid var(--color-soft-pink); /* Görsel ayrımı */
+}
+
+.tv-card-content { padding: 15px; flex:1; display:flex; flex-direction:column; }
+
+.tv-card-content h3 { margin:0 0 8px 0; font-size:1.3rem; color: var(--color-soft-pink); /* Başlık rengi daha parlak */ }
+.tv-card-content p { font-size:0.9rem; margin:4px 0; color: var(--color-text-dark); }
+.tv-card-content .summary { font-size:0.85rem; flex-grow:1; margin-top:10px; line-height:1.5; color: var(--color-text-light); }
+
+.card-buttons { margin-top:15px; display:flex; gap:10px; }
+.card-buttons button, .card-buttons .btn-detail {
+  padding: 10px 18px;
+  background: var(--color-hot-pink);
+  color: var(--color-white);
+  border:none;
+  border-radius:20px; /* Hap şeklinde, tatlı butonlar */
+  cursor:pointer;
+  font-size:0.95rem;
+  font-weight: bold;
+  flex-grow:1;
+  text-align:center;
+  box-shadow: 0 3px 5px rgba(0,0,0,0.3);
+  transition: background-color 0.3s ease, transform 0.1s ease, box-shadow 0.3s ease;
+}
+.card-buttons button:hover, .card-buttons .btn-detail:hover { 
+  background-color: var(--color-bright-pink); 
+  transform: translateY(-2px); 
+  box-shadow: 0 5px 10px rgba(0,0,0,0.4);
+}
+.card-buttons button:active, .card-buttons .btn-detail:active { transform: translateY(0); box-shadow: 0 3px 5px rgba(0,0,0,0.3); }
+.card-buttons button:disabled { background: rgba(var(--color-hot-pink-rgb),0.3); cursor:not-allowed; transform:none; }
+
+/* 5. Responsive */
+@media (max-width:768px){
+  .home-layout { flex-direction:column; }
+  .detail-header { flex-direction:column; align-items:center; }
+  .detail-header img { max-width:250px; }
+  .left-panel,.right-panel { min-width: unset; width:100%; }
+  .right-panel { position: static; max-height: unset; overflow-y: unset; }
+  .tv-list { grid-template-columns:1fr; }
+  .tv-card { flex-direction:column; align-items:center; text-align:center; }
+  .tv-card img { 
+    width:100%; 
+    height:auto; 
+    border-radius:15px 15px 0 0; 
+    border-right: none; 
+    border-bottom: 2px solid var(--color-soft-pink); /* Mobil görsel ayrımı */
+  }
+  .tv-card-content { align-items:center; }
+  .card-buttons { flex-direction:column; width:100%; }
+}
